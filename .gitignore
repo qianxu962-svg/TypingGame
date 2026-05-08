@@ -1,0 +1,7 @@
+build/
+*.exe
+*.gguf
+*.log
+result.json
+result.js
+E:/LessonCode/
