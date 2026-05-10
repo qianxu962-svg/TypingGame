@@ -2,6 +2,9 @@
 #include "Games/SaveApple/Model/SaveAppleModel.h"
 #include "Games/SaveApple/View/SaveAppleView.h"
 #include "Games/SaveApple/Controller/SaveAppleController.h"
+#include "Games/SpaceTypingDefender/Model/SpaceModel.h"
+#include "Games/SpaceTypingDefender/View/SpaceView.h"
+#include "Games/SpaceTypingDefender/Controller/SpaceController.h"
 #include <QApplication>
 #include <QScreen>
 #include <QPainter>
@@ -65,7 +68,7 @@ void TypingGame::setupUI()
 
     // 改为资源路径
     QString applePath = ":/saveapple.png";
-    QString spacePath = ":/spaceshooter.png";
+    QString spacePath = ":/space1.png";
 
     // Save Apple card (clickable)
     m_appleCard = qobject_cast<QPushButton*>(createGameCard(
@@ -76,13 +79,13 @@ void TypingGame::setupUI()
     connect(m_appleCard, &QPushButton::clicked, this, &TypingGame::onSaveAppleClicked);
     cardsLayout->addWidget(m_appleCard, 1);
 
-    // Space Battle card (in development, disabled)
+    // Space Battle card
     m_spaceCard = qobject_cast<QPushButton*>(createGameCard(
         spacePath,
         "Space Battle",
-        "In Development"
+        ""
     ));
-    m_spaceCard->setEnabled(false);
+    m_spaceCard->setEnabled(true);
     connect(m_spaceCard, &QPushButton::clicked, this, &TypingGame::onSpaceWarClicked);
     cardsLayout->addWidget(m_spaceCard, 1);
 
@@ -207,8 +210,21 @@ void TypingGame::onSaveAppleClicked()
 
 void TypingGame::onSpaceWarClicked()
 {
-    QMessageBox::information(this, "Notice", "Space Battle is currently in development. Stay tuned!");
-} 
+    auto* model = new SpaceModel;
+    auto* view = new SpaceView(model);
+    auto* controller = new SpaceController(model, view);
+    
+    view->setAttribute(Qt::WA_DeleteOnClose);
+    connect(view, &QObject::destroyed, model, &QObject::deleteLater);
+    connect(view, &QObject::destroyed, controller, &QObject::deleteLater);
+    connect(view, &SpaceView::backToMain, this, [view, this]() {
+        view->close();
+        this->show();
+    });
+    
+    view->show();
+    this->hide();
+}
 
 
 

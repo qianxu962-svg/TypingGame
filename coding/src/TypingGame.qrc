@@ -9,5 +9,6 @@
         <file alias="spaceshooter.png">../res/photo/spaceshooter.png</file>
         <file alias="apple.png">../res/photo/apple.png</file>
         <file alias="apple_s.png">../res/photo/apple_s.png</file>
+        <file alias="space1.png">../res/photo/space1.png</file>
     </qresource>
 </RCC>

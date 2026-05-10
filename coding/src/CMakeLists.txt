@@ -4,8 +4,8 @@ project(TypingGame LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 查找 Qt5（添加 Multimedia 模块）
-find_package(Qt5 REQUIRED COMPONENTS Core Gui Widgets Multimedia)
+# 查找 Qt5（添加 Multimedia 和 Network 模块）
+find_package(Qt5 REQUIRED COMPONENTS Core Gui Widgets Multimedia Network)
 include(qt.cmake)
 qt_standard_project_setup()
 
@@ -32,6 +32,21 @@ set(PROJECT_SOURCES
     Games/SaveApple/SettingsDialog.h
     Games/SaveApple/LevelResultDialog.cpp
     Games/SaveApple/LevelResultDialog.h
+    Games/SpaceTypingDefender/Model/Enemy.h
+    Games/SpaceTypingDefender/Model/GameState.h
+    Games/SpaceTypingDefender/Model/Bullet.h
+    Games/SpaceTypingDefender/Model/ExplosionEffect.h
+    Games/SpaceTypingDefender/Model/BonusWord.h
+    Games/SpaceTypingDefender/Model/AiWordProvider.cpp
+    Games/SpaceTypingDefender/Model/AiWordProvider.h
+    Games/SpaceTypingDefender/Model/SpaceModel.cpp
+    Games/SpaceTypingDefender/Model/SpaceModel.h
+    Games/SpaceTypingDefender/View/SpaceView.cpp
+    Games/SpaceTypingDefender/View/SpaceView.h
+    Games/SpaceTypingDefender/Controller/SpaceController.cpp
+    Games/SpaceTypingDefender/Controller/SpaceController.h
+    Games/SpaceTypingDefender/SpaceSettingsDialog.cpp
+    Games/SpaceTypingDefender/SpaceSettingsDialog.h
 )
 
 qt_add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
@@ -49,6 +64,7 @@ target_link_libraries(${PROJECT_NAME}
         Qt5::Gui
         Qt5::Widgets
         Qt5::Multimedia   # 新增：音效支持
+        Qt5::Network      # 新增：网络支持（用于单词API）
 )
 
 # 控制台测试可执行程序
