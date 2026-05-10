@@ -36,6 +36,7 @@ SaveAppleController::SaveAppleController(SaveAppleModel *model, SaveAppleView *v
     });
     connect(model_, &SaveAppleModel::gameFinished, this, [this](bool success, int level, int accuracy) {
         game_timer_->stop();
+        game_started_ = false;
         
         if (success) {
             if (sound_enabled_) {
@@ -62,13 +63,20 @@ SaveAppleController::SaveAppleController(SaveAppleModel *model, SaveAppleView *v
 /// Handles start game request
 void SaveAppleController::onStartGame()
 {
-    if (game_mode_ == 0) {                        // Standard mode: ensure starts from Level 1
+    if (game_started_) {
+        frame_timer_.restart();
+        game_timer_->start(16);
+        return;
+    }
+
+    if (game_mode_ == 0) {
         model_->setLevel(1);
         model_->applyStandardModeSettings();
     }
     model_->startNewGame();
-    frame_timer_.restart();                        // Reset frame timer when game starts
+    frame_timer_.restart();
     game_timer_->start(16);
+    game_started_ = true;
 }
 
 /// Handles pause game request
@@ -86,6 +94,7 @@ void SaveAppleController::onPauseGame()
 void SaveAppleController::onStopGame()
 {
     game_timer_->stop();
+    game_started_ = false;
     view_->close();
 }
 
@@ -126,7 +135,10 @@ void SaveAppleController::onOpenSettings()
         settings.setValue("soundEnabled", sound_enabled_);
     }
 
-    // 如果之前游戏正在运行，不自动恢复，让玩家重新点击开始
+    if (was_active) {
+        frame_timer_.restart();
+        game_timer_->start(16);
+    }
 }
 
 /// Handles key press event

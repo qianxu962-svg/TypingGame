@@ -25,23 +25,23 @@ SaveAppleView::SaveAppleView(SaveAppleModel *model, QWidget *parent)
     QString buttonStyle = ResourceManager::buttonStyleSheet();
 
     start_btn_ = new QPushButton("Start", this);
-    start_btn_->setStyleSheet(buttonStyle.arg("#6AB04C").arg("#5A9A3C").arg("#4E8A32").arg("#3E7A22"));
+    start_btn_->setStyleSheet(buttonStyle.arg("#A8E6CF").arg("#C2F0D7").arg("#88D8B4"));
     connect(start_btn_, &QPushButton::clicked, this, &SaveAppleView::startGame);
 
     pause_btn_ = new QPushButton("Pause", this);
-    pause_btn_->setStyleSheet(buttonStyle.arg("#F0932B").arg("#E0821B").arg("#D0720B").arg("#C06200"));
+    pause_btn_->setStyleSheet(buttonStyle.arg("#FFD3B6").arg("#FFE0CC").arg("#FFB89A"));
     connect(pause_btn_, &QPushButton::clicked, this, &SaveAppleView::pauseGame);
 
     stop_btn_ = new QPushButton("Stop", this);
-    stop_btn_->setStyleSheet(buttonStyle.arg("#EB4D4B").arg("#DB3D3B").arg("#CB2D2B").arg("#BB1D1B"));
+    stop_btn_->setStyleSheet(buttonStyle.arg("#FFAAA5").arg("#FFC2C0").arg("#FF8B87"));
     connect(stop_btn_, &QPushButton::clicked, this, &SaveAppleView::stopGame);
 
     settings_btn_ = new QPushButton("Settings", this);
-    settings_btn_->setStyleSheet(buttonStyle.arg("#686DE0").arg("#585DC0").arg("#484DA0").arg("#383D80"));
+    settings_btn_->setStyleSheet(buttonStyle.arg("#DCEDC1").arg("#E8F5D5").arg("#C5E1A5"));
     connect(settings_btn_, &QPushButton::clicked, this, &SaveAppleView::applySettings);
 
     exit_btn_ = new QPushButton("Exit", this);
-    exit_btn_->setStyleSheet(buttonStyle.arg("#95A5A6").arg("#859596").arg("#758586").arg("#657576"));
+    exit_btn_->setStyleSheet(buttonStyle.arg("#FFF2CD").arg("#FFF9E6").arg("#FFE69A"));
     connect(exit_btn_, &QPushButton::clicked, this, [this]() {
         if (QMessageBox::question(this, "Exit Game", "Are you sure?",
             QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {

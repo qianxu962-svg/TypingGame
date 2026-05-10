@@ -58,6 +58,7 @@ private:
     QElapsedTimer frame_timer_;     ///< Timer for measuring frame intervals
     bool sound_enabled_ = true;     ///< Whether sound is enabled
     int game_mode_ = 0;             ///< Game mode: 0 = Standard, 1 = Custom
+    bool game_started_ = false;     ///< Whether game has started
 };
 
 #endif // SAVEAPPLECONTROLLER_H

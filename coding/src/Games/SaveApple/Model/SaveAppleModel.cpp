@@ -38,7 +38,7 @@ void SaveAppleModel::updateFrame(qreal deltaTime, qreal bottomLine, qreal radius
     // Move active apples down
     for (auto& apple : apples_) {
         if (apple.is_active) {
-            apple.position.ry() += apple.speed * 100.0 * deltaTime;
+            apple.position.ry() += apple.speed * 70.0 * deltaTime;
         }
     }
 
@@ -90,7 +90,7 @@ void SaveAppleModel::handleKeyPress(QChar letter)
 /// @param maxMiss Maximum allowed misses before game over
 void SaveAppleModel::applySettings(int initialSpeed, int maxAppleCount, int targetScore, int maxMiss)
 {
-    base_speed_ = initialSpeed / 2.0;
+    base_speed_ = initialSpeed / 4.5;
     max_apple_count_ = maxAppleCount;
     target_score_ = targetScore;
     max_miss_ = maxMiss;
@@ -103,16 +103,11 @@ void SaveAppleModel::applyStandardModeSettings()
 {
     if (level_ > 10) level_ = 10;
 
-    // Speed: 0.4 + (level-1)*0.16 → range: 0.4 ~ 1.84
-    base_speed_ = 0.4 + (level_ - 1) * 0.16;
-    // Spawn interval: 120 - (level-1)*9 → range: 120 ~ 40 frames (minimum 40)
-    generate_interval_ = std::max(40, 120 - (level_ - 1) * 9);
-    // Max apples: 2 + (level-1)/2 → range: 2 ~ 6 (maximum 6)
-    max_apple_count_ = std::min(6, 2 + (level_ - 1) / 2);
-    // Target score: 10 + (level-1)*5
+    base_speed_ = 0.40 + (level_ - 1) * 0.08;
+    generate_interval_ = std::max(50, 120 - (level_ - 1) * 7);
+    max_apple_count_ = std::min(5, 2 + (level_ - 1) / 2);
     target_score_ = 10 + (level_ - 1) * 5;
-    // Max misses: 10 - (level-1)*0.6 → range: 10 ~ 5 (minimum 5)
-    max_miss_ = std::max(5, static_cast<int>(10 - (level_ - 1) * 0.6));
+    max_miss_ = std::max(6, static_cast<int>(12 - (level_ - 1) * 0.6));
 }
 
 /// Advances to the next level
